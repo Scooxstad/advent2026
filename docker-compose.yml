@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  music:
+    build: .
+    image: advent
+    container_name: music
+    env_file: .env
+    environment:
+      - MODE=MUSIC
+    volumes:
+      - ./audio:/advent/audio
