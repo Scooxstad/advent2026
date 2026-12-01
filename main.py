@@ -95,10 +95,9 @@ class Bot(commands.Bot):
     @commands.Cog.listener()
     async def on_ready(self):
         print(self.user, "ready")
-        return
-        if os.environ["MODE"] == "MUSIC":
-            guild = self.get_guild(533012173497303060)
-            self.tree.copy_global_to(guild=guild)
-            await self.tree.sync(guild=guild)
+        
+        guild = self.get_guild(533012173497303060)
+        self.tree.copy_global_to(guild=guild)
+        await self.tree.sync(guild=guild)
 
 Bot().run(os.environ["MUSIC_TOKEN"])
