@@ -6,7 +6,7 @@ ENV TZ="Europe/Oslo"
 WORKDIR /advent
 
 RUN pip install discord.py[voice] audioop-lts
-RUN apt update && apt install -y ffmpeg libffi-dev libnacl-dev python3-dev
+RUN apt update && apt install -y ffmpeg libffi-dev libnacl-dev python3-dev libopus0
 
 COPY . ./
 
