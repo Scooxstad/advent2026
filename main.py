@@ -7,7 +7,7 @@ from discord import app_commands, Interaction, FFmpegPCMAudio, PCMVolumeTransfor
 from discord.ext import commands, tasks
 
 tz = datetime.datetime.now().astimezone().tzinfo
-midnight = datetime.time(0, 0, tzinfo=tz)
+rollover = datetime.time(21, 0, tzinfo=tz)
 
 class AdventCog(commands.Cog):
     def __init__(self, bot: commands.Bot):
@@ -64,7 +64,7 @@ class AdventCog(commands.Cog):
         if force:
             self.bot.loop.call_soon_threadsafe(self.lock.set)
 
-    @tasks.loop(time=midnight)
+    @tasks.loop(time=rollover)
     async def autostop(self):
         await self.queue(None, True)
 
