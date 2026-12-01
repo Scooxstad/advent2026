@@ -35,23 +35,23 @@ class AdventCog(commands.Cog):
         channel = self.bot.get_channel(int(os.environ["CHANNEL_ID"]))
         voice = await channel.connect()
 
-        source = None
+        self.source = None
         while not self.bot.is_closed():
-            if source is not None:
-                source.cleanup()
+            if self.source is not None:
+                self.source.cleanup()
 
             if self.track is not None:
-                source = PCMVolumeTransformer(FFmpegPCMAudio(f"audio/{self.track}"), 0.5)
+                self.source = PCMVolumeTransformer(FFmpegPCMAudio(f"audio/{self.track}"), 0.5)
                 await self.bot.change_presence(activity=discord.Game(name="jolly tunes"))
             else:
-                source = None
+                self.source = None
                 await self.bot.change_presence()
 
             await asyncio.sleep(1)
             self.lock.clear()
 
-            if source is not None:
-                voice.play(source, after=self.after)
+            if self.source is not None:
+                voice.play(self.source, after=self.after)
 
             await self.lock.wait()
 
